@@ -14,10 +14,6 @@ $url_shop = BASE_URL . 'index.php#produk';
 $url_contact = BASE_URL . 'contact.php';
 $url_cart = BASE_URL . 'cart/index.php';
 
-// Status Login untuk auth/login.php
-$nav_login = isset($_SESSION['id']);
-$nav_nama = isset($_SESSION['name']) ? $_SESSION['name'] : '';
-$nav_admin = ($nav_login && isset($_SESSION['role']) && $_SESSION['role'] =='admin');
 
 // Database untuk daftar kategori di tabel categories
 $daftar_kategori = ambil_kategori($conn);
@@ -63,28 +59,14 @@ $daftar_kategori = ambil_kategori($conn);
             </ul>
 
             <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2">
-            <!-- Menu Cart -->
-            <div class="d-flex">
-                <a class="btn btn-outline-dark" href="<?= $url_cart ?>">
-                    <i class="bi-cart-fill me-1"></i>
-                    Cart
-                    <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
-                </a>
-            </div>
-            
-            <!-- Tombol Login -->
-            <?php if ($nav_login): ?>
-                    <?php if ($nav_admin): ?>
-                        <a class="btn btn-brown" href="<?= BASE_URL ?>admin/index.php">Dashboard Admin</a>
-                    <?php endif; ?>
-                    <span class="navbar-text px-lg-2">
-                        <i class="bi-person-circle me-1"></i><?= e($nav_nama) ?>
-                    </span>
-                    <a class="btn btn-outline-danger" href="<?= BASE_URL ?>auth/logout.php">Logout</a>
-                <?php else: ?>
-                    <a class="btn btn-outline-dark" href="<?= BASE_URL ?>auth/login.php">Sign In</a>
-                    <a class="btn btn-dark" href="<?= BASE_URL ?>auth/register.php">Sign Up</a>
-                <?php endif; ?>
+                <!-- Menu Cart -->
+                <div class="d-flex">
+                    <a class="btn btn-outline-dark" href="<?= $url_cart ?>">
+                        <i class="bi-cart-fill me-1"></i>
+                        Cart
+                        <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
