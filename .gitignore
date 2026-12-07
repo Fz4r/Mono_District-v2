@@ -1,0 +1,14 @@
+# Konfigurasi sensitif
+config/database.php
+.env
+test/*
+
+database/*
+!database/schema.sql
+
+# Upload pengguna (kecuali .gitkeep)
+uploads/*
+!uploads/.gitkeep
+
+# Editor
+.vscode/

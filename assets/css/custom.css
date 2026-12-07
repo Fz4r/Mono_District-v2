@@ -1,0 +1,210 @@
+:root {
+    --c-black: #141211;     /* hitam hangat, bukan hitam murni */
+    --c-white: #faf7f2;     /* putih krem */
+    --c-brown: #8b5e3c;     /* coklat utama */
+    --c-brown-dark: #6f4a2f;/* coklat untuk hover */
+    --c-brown-soft: #e9ddd0;/* coklat sangat muda, untuk latar */
+    --c-brown-rgb: 139, 94, 60;  /* = --c-brown, format rgb untuk rgba() */
+    --c-brown-ink: #4a423b; /* coklat gelap untuk teks deskripsi (kontras 9,21) */
+    --c-muted: #6b625a;     /* abu hangat untuk teks redup (kontras 5,58) */
+}
+
+
+:root {
+    --bs-body-bg: var(--c-white);
+    --bs-body-color: var(--c-black);
+    --bs-dark-rgb: 20, 18, 17;       /* = --c-black */
+    --bs-light-rgb: 250, 247, 242;   /* = --c-white */
+    --bs-link-color: var(--c-brown);
+    --bs-link-hover-color: var(--c-brown-dark);
+    --bs-border-color: var(--c-brown-soft);
+}
+
+.btn-dark {
+    --bs-btn-bg: var(--c-black);
+    --bs-btn-border-color: var(--c-black);
+    --bs-btn-hover-bg: var(--c-brown);
+    --bs-btn-hover-border-color: var(--c-brown);
+    --bs-btn-active-bg: var(--c-brown-dark);
+    --bs-btn-active-border-color: var(--c-brown-dark);
+}
+
+.btn-outline-dark {
+    --bs-btn-color: var(--c-black);
+    --bs-btn-border-color: var(--c-black);
+    --bs-btn-hover-bg: var(--c-brown);
+    --bs-btn-hover-border-color: var(--c-brown);
+    --bs-btn-focus-shadow-rgb: var(--c-brown-rgb);
+    --bs-btn-active-bg: var(--c-brown-dark);
+    --bs-btn-active-border-color: var(--c-brown-dark);
+    --bs-btn-disabled-color: var(--c-black);
+    --bs-btn-disabled-border-color: var(--c-black);
+}
+
+/* Tombol khusus admin (pengganti btn-warning) */
+.btn-brown {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--c-brown);
+    --bs-btn-border-color: var(--c-brown);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--c-brown-dark);
+    --bs-btn-hover-border-color: var(--c-brown-dark);
+    --bs-btn-focus-shadow-rgb: var(--c-brown-rgb);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--c-brown-dark);
+    --bs-btn-active-border-color: var(--c-brown-dark);
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: var(--c-brown);
+    --bs-btn-disabled-border-color: var(--c-brown);
+}
+
+/* Navbar: krem (dari --bs-light-rgb) + garis bawah supaya terpisah dari halaman */
+.navbar {
+    --bs-navbar-color: rgba(var(--bs-dark-rgb), .7);
+    --bs-navbar-hover-color: var(--c-brown);
+    --bs-navbar-active-color: var(--c-black);
+    border-bottom: 1px solid var(--c-brown-soft);
+}
+
+/* Dropdown: hover coklat muda, aktif coklat (bawaan Bootstrap biru) */
+.dropdown-menu {
+    --bs-dropdown-bg: var(--c-white);
+    --bs-dropdown-border-color: var(--c-brown-soft);
+    --bs-dropdown-divider-bg: var(--c-brown-soft);
+    --bs-dropdown-link-color: var(--c-black);
+    --bs-dropdown-link-hover-color: var(--c-black);
+    --bs-dropdown-link-hover-bg: var(--c-brown-soft);
+    --bs-dropdown-link-active-color: #fff;
+    --bs-dropdown-link-active-bg: var(--c-brown);
+}
+
+/* Teks redup: .text-muted bawaan Bootstrap memakai !important */
+.text-muted {
+    color: var(--c-muted) !important;
+}
+
+/* Cincin fokus form (bawaan Bootstrap biru) */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--c-brown);
+    box-shadow: 0 0 0 .25rem rgba(var(--c-brown-rgb), .25);
+}
+
+.primary-color {
+    color: var(--c-brown);
+}
+
+.secondary-color {
+    color: var(--c-white)
+}
+
+.accent-color {
+    color: var(--c-black)
+}
+
+.hero-banner {
+    padding: 1.5rem 0;
+    background: var(--c-brown-soft);
+    overflow: hidden;
+}
+
+.hero-card {
+    display: flex;
+    align-items: stretch;     
+    justify-content: space-between;
+    gap: 2rem;
+    background: var(--c-white);
+    border-radius: 1rem;
+    padding: 0 0 0 4rem;      
+    min-height: 520px;         
+    overflow: hidden;
+}
+
+.hero-text {
+    flex: 1 1 50%;
+    max-width: 520px;
+    padding: 3rem 0;           
+    align-self: center;
+}
+
+.hero-brand {
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: .95rem;
+    margin-bottom: 1.5rem;
+    color: var(--c-brown);
+}
+
+.hero-title {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--c-black);
+    margin-bottom: 1.25rem;
+}
+
+.hero-desc {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--c-brown-ink);
+    margin-bottom: 2rem;
+}
+
+.btn-hero {
+    display: inline-block;
+    background: var(--c-black);
+    color: var(--c-white);
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: .75rem 1.75rem;
+    transition: background .2s;
+}
+.btn-hero:hover {
+    background: var(--c-brown);
+    color: var(--c-white);
+}
+
+.hero-img {
+    flex: 1 1 50%;
+    position: relative;
+    min-height: 520px;
+}
+
+.hero-img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;         /* was: contain, supaya gambar memenuhi area */
+    object-position: center top;
+    mix-blend-mode: multiply;
+
+    /* Untuk edit posisi dan skala gambar */
+    --img-scale: 1.3;      /* ukuran: 1 = normal, 1.2 = 20% lebih besar */
+    --img-x: 0%;         /* geser horizontal: minus = ke kiri, plus = ke kanan */
+    --img-y: 10%;         /* geser vertikal: minus = ke atas, plus = ke bawah */
+
+    transform: translate(var(--img-x), var(--img-y)) scale(var(--img-scale));
+}
+
+/* HP & tablet */
+@media (max-width: 767.98px) {
+    .hero-card {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 0;
+        min-height: auto;
+    }
+    .hero-text { padding: 2rem 1.5rem; max-width: none; }
+    .hero-img { min-height: 320px; }
+    .hero-img img {
+        --img-scale: 1;
+        --img-x: 0%;
+        --img-y: 0%;
+    }
+}
