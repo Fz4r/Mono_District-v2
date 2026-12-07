@@ -18,4 +18,3 @@
     <body>
 
 <?php include __DIR__ . '/navbar.php'; ?>
-<?php tampil_flash() ?>
