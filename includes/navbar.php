@@ -8,11 +8,13 @@ $halaman = basename($_SERVER['SCRIPT_NAME']);
 $nav_home = ($_SERVER['SCRIPT_NAME'] == BASE_URL . 'index.php');
 $nav_contact = ($halaman == 'contact.php');
 $nav_shop = ($halaman == 'detail.php');
+$nav_about = ($halaman == 'about.php');
 
 // URL Untuk ke halaman tertuju
 $url_shop = BASE_URL . 'index.php#produk';
 $url_contact = BASE_URL . 'contact.php';
-$url_cart = BASE_URL . 'cart/index.php';
+$url_about = BASE_URL . 'about.php';
+
 
 
 // Database untuk daftar kategori di tabel categories
@@ -29,6 +31,9 @@ $daftar_kategori = ambil_kategori($conn);
             <!-- Menu NAV -->
                 <li class="nav-item">
                     <a class="nav-link <?= $nav_home ? ' active' : '' ?>" aria-current="page" href="<?= BASE_URL ?>">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= $nav_about ? ' active' : '' ?>" aria-current="page" href="<?= $url_about ?>">About</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?= $nav_contact ? ' active' : '' ?>" href="<?= $url_contact ?>">Contact</a>
