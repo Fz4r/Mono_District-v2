@@ -57,17 +57,6 @@ $daftar_kategori = ambil_kategori($conn);
                     </ul>
                 </li>
             </ul>
-
-            <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2">
-                <!-- Menu Cart -->
-                <div class="d-flex">
-                    <a class="btn btn-outline-dark" href="<?= $url_cart ?>">
-                        <i class="bi-cart-fill me-1"></i>
-                        Cart
-                        <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
-                    </a>
-                </div>
-            </div>
         </div>
     </div>
 </nav>
