@@ -19,27 +19,11 @@
 CREATE DATABASE IF NOT EXISTS `toko_baju` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
 USE `toko_baju`;
 
--- Dumping structure for table toko_baju.cart_items
-CREATE TABLE IF NOT EXISTS `cart_items` (
-  `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `user_id` int unsigned NOT NULL,
-  `product_id` int unsigned NOT NULL,
-  `quantity` int unsigned NOT NULL DEFAULT '1',
-  `size` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `idx_cart_user` (`user_id`),
-  KEY `idx_cart_product` (`product_id`),
-  CONSTRAINT `fk_cart_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `fk_cart_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Dumping data for table toko_baju.cart_items: ~0 rows (approximately)
-
 -- Dumping structure for table toko_baju.categories
 CREATE TABLE IF NOT EXISTS `categories` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `slug` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `slug` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_categories_slug` (`slug`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -48,50 +32,18 @@ CREATE TABLE IF NOT EXISTS `categories` (
 INSERT INTO `categories` (`id`, `name`, `slug`) VALUES
 	(1, 'Pria', 'pria'),
 	(2, 'Wanita', 'wanita'),
-	(3, 'Anak', 'anak'),
+	(3, 'Anak - anak', 'anak'),
 	(4, 'Aksesoris', 'aksesoris');
-
--- Dumping structure for table toko_baju.orders
-CREATE TABLE IF NOT EXISTS `orders` (
-  `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `user_id` int unsigned NOT NULL,
-  `total` decimal(12,2) NOT NULL DEFAULT '0.00',
-  `status` enum('pending','paid','shipped') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
-  `shipping_address` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  KEY `idx_orders_user` (`user_id`),
-  CONSTRAINT `fk_orders_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Dumping data for table toko_baju.orders: ~0 rows (approximately)
-
--- Dumping structure for table toko_baju.order_items
-CREATE TABLE IF NOT EXISTS `order_items` (
-  `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `order_id` int unsigned NOT NULL,
-  `product_id` int unsigned NOT NULL,
-  `price` decimal(12,2) NOT NULL,
-  `quantity` int unsigned NOT NULL DEFAULT '1',
-  `size` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `idx_oi_order` (`order_id`),
-  KEY `idx_oi_product` (`product_id`),
-  CONSTRAINT `fk_oi_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `fk_oi_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Dumping data for table toko_baju.order_items: ~0 rows (approximately)
 
 -- Dumping structure for table toko_baju.products
 CREATE TABLE IF NOT EXISTS `products` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `category_id` int unsigned NOT NULL,
-  `name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci,
+  `name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `price` decimal(12,2) NOT NULL DEFAULT '0.00',
   `stock` int unsigned NOT NULL DEFAULT '0',
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `is_featured` tinyint(1) NOT NULL DEFAULT '0',
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -180,23 +132,6 @@ INSERT INTO `products` (`id`, `category_id`, `name`, `description`, `price`, `st
 	(81, 4, 'Lois Jeans Ikat Pinggang Pria Kulit B373NBLN', 'Ikat pinggang pria berbahan kulit dari Lois Jeans.', 289500.00, 50, 'lois-jeans-ikat-pinggang-pria-kulit-b373nbln.jpg', 0, '2026-11-27 04:06:46'),
 	(82, 4, 'DeFacto Faux Leather Jean Belt Black', 'Ikat pinggang kulit sintetis warna hitam, pilihan ukuran 80-100 cm.', 453300.00, 50, 'defacto-faux-leather-jean-belt-black.jpg', 0, '2026-11-27 04:06:46'),
 	(83, 4, 'Mango Thin Suede Leather Belt Brown', 'Ikat pinggang tipis bahan kulit sapi suede warna cokelat.', 659000.00, 50, 'mango-thin-suede-leather-belt-brown.jpg', 0, '2026-11-27 04:06:46');
-
--- Dumping structure for table toko_baju.users
-CREATE TABLE IF NOT EXISTS `users` (
-  `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `role` enum('user','admin') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'user',
-  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `uq_users_email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Dumping data for table toko_baju.users: ~2 rows (approximately)
-INSERT INTO `users` (`id`, `name`, `email`, `password`, `role`, `created_at`) VALUES
-	(1, 'Admin', 'app-admin@gmail.com', '$2y$10$bmGCyZFXuc6A/nbBrSLvI.QA2qFuDVhCuMIZyekp3ifr522CntSfK', 'admin', '2026-11-18 15:46:19'),
-	(2, 'User-test', 'user@gmail.com', '$2y$10$F2ol9zboo7gFUQ4sCbI3ru17Fs7i5m8tn12WvOAjDAGgNq4LA81fq', 'user', '2026-11-18 15:46:19');
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
