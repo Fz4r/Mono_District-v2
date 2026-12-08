@@ -75,9 +75,9 @@ include __DIR__ . '/includes/header.php';
                 <h1 class="hero-title">Esensi Gaya<br>Dalam Kesederhanaan</h1>
                 <p class="hero-desc">
                     Temukan koleksi pakaian monokrom dan esensial harian untuk tampilan bersih setiap saat.
-                    <em>Stok terbatas. Pilih yang paling kamu suka.</em>
+                    <em>Jelajahi koleksi terbaru kami.</em>
                 </p>
-                <a href="#produk" class="btn-hero">Belanja Sekarang</a>
+                <a href="#produk" class="btn-hero">Lihat Koleksi</a>
             </div>
 
             <div class="hero-img">

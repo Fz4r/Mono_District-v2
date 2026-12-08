@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="Website untuk pembelian produk pakaian" />
+        <meta name="description" content="Informasi koleksi pakaian Mono District" />
         <meta name="author" content="Fzar" />
         <title><?= isset($page_title) ? e($page_title) . ' - ' : '' ?>Mono District</title>
         <!-- Favicon-->
