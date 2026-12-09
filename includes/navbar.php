@@ -30,19 +30,19 @@ $daftar_kategori = ambil_kategori($conn);
 
             <!-- Menu NAV -->
                 <li class="nav-item">
-                    <a class="nav-link <?= $nav_home ? ' active' : '' ?>" aria-current="page" href="<?= BASE_URL ?>">Home</a>
+                    <a class="nav-link <?= $nav_home ? ' active' : '' ?>" aria-current="page" href="<?= BASE_URL ?>">Beranda</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= $nav_about ? ' active' : '' ?>" aria-current="page" href="<?= $url_about ?>">About</a>
+                    <a class="nav-link <?= $nav_about ? ' active' : '' ?>" aria-current="page" href="<?= $url_about ?>">Tentang Kami</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= $nav_contact ? ' active' : '' ?>" href="<?= $url_contact ?>">Contact</a>
+                    <a class="nav-link <?= $nav_contact ? ' active' : '' ?>" href="<?= $url_contact ?>">Kontak</a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle<?= $nav_shop ? ' active' : '' ?>" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
+                    <a class="nav-link dropdown-toggle<?= $nav_shop ? ' active' : '' ?>" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Toko</a>
                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                         <li>
-                            <a class="dropdown-item" href="<?=$url_shop?>">All Products</a>
+                            <a class="dropdown-item" href="<?=$url_shop?>">Semua Produk</a>
                         </li>
                         <li><hr class="dropdown-divider" /></li>
 
