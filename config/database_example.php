@@ -1,12 +1,8 @@
 <?php
 // Salin file ini menjadi `database.php`, lalu sesuaikan.
 
-// Mulai session hanya jika belum aktif (aman jika di-include berkali-kali)
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
 // Variabel koneksi database (nilai bawaan Laragon)
+// Sesuaikan dengan web server yang digunakan
 $host = "localhost";
 $db   = "toko_baju";
 $user = "root";
@@ -25,3 +21,6 @@ define('BASE_URL', '/');
 
 // BASE URL untuk localhost root project
 // define('BASE_URL', '/toko-baju.v1/');
+
+// Variable untuk no whatsapp toko
+define('WHATSAPP_TOKO', 6282260592758);

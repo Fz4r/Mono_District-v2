@@ -1,15 +1,8 @@
 <?php
-// File ini ada di subfolder products/, jadi semua path naik satu tingkat dengan '/../'
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/function.php';
 
-/**
- * Halaman Produk Pria (products/pria.php)
- *
- * Kategori ditulis TETAP di halaman ini (bukan dari URL), jadi tidak ada input user
- * dan tidak ada logika filter. Antar halaman di folder products/ hanya 2 baris ini yang berbeda.
- */
-$slug_kategori = 'pria';      // harus sama dengan kolom slug di tabel categories
+$slug_kategori = 'pria';      
 $judul_bagian  = 'Pria';
 
 // ---------- Ambil produk ----------

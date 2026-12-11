@@ -5,7 +5,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="Informasi koleksi pakaian Mono District" />
         <meta name="author" content="Fzar" />
+
+        <!-- Mengambil judul halaman dari setiap halaman yang dituju -->
         <title><?= isset($page_title) ? e($page_title) . ' - ' : '' ?>Mono District</title>
+
+        
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="<?= BASE_URL ?>assets/vendor/favicon.ico" />
         <!-- Bootstrap icons-->

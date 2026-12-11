@@ -49,9 +49,12 @@ $daftar_kategori = ambil_kategori($conn);
                         <?php foreach ($daftar_kategori as $item_kategori): ?>
                             <?php
 
-                            // Contoh hasil: /index.php?kategori=pria#produk
+                            // membuat variable untuk sintaks link agar dinamis 
+                            // Contoh hasil: /products/pria.php
                             $url_kategori = BASE_URL .'products/' . urlencode($item_kategori['slug']) . '.php';
                             ?>
+
+                            <!-- List item yang ada di array kategori -->
                             <li>
                                 <a class="dropdown-item" href="<?= e($url_kategori) ?>">
                                     <?= e($item_kategori['name']) ?>

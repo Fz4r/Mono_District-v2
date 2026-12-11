@@ -73,8 +73,8 @@ function ambil_kategori($conn): array
 }
 
 /**
- * Mengambil semua produk milik satu kategori, berdasarkan slug kategori (pria, wanita, ...).
- * Dipakai halaman products/pria.php, wanita.php, anak.php, aksesoris.php.
+ * Mengambil semua produk milik satu kategori, berdasarkan slug kategori
+ * Dipakai halaman products/
  * Mengembalikan array, tiap isinya satu produk. Kosong kalau belum ada produk.
  */
 function ambil_produk_kategori($conn, $slug_kategori): array
