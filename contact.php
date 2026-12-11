@@ -5,7 +5,6 @@ require_once __DIR__ . '/includes/function.php';
 $page_title = 'Kontak';
 include __DIR__ . '/includes/header.php';
 
-
 ?>
 
 <!-- Header-->
@@ -62,7 +61,7 @@ include __DIR__ . '/includes/header.php';
                             <i class="bi-envelope-fill fs-4 me-3"></i>
                             <div>
                                 <div class="fw-bold">Email</div>
-                                <a class="text-decoration-none text-muted" href="mailto:halo@monodistrict.id">halo@monodistrict.id</a>
+                                <a class="text-decoration-none text-muted" href="mailto:mono_district@gmail.com">mono_district@gmail.com</a>
                             </div>
                         </div>
 
@@ -70,7 +69,7 @@ include __DIR__ . '/includes/header.php';
                             <i class="bi-whatsapp fs-4 me-3"></i>
                             <div>
                                 <div class="fw-bold">WhatsApp</div>
-                                <span class="text-muted">+62 812-XXXX-XXXX</span>
+                                <span class="text-muted">+62 822 6059 2758</span>
                             </div>
                         </div>
 
@@ -78,13 +77,12 @@ include __DIR__ . '/includes/header.php';
                             <i class="bi-clock-fill fs-4 me-3"></i>
                             <div>
                                 <div class="fw-bold">Jam Operasional</div>
-                                <span class="text-muted">Senin – Sabtu, 09.00 – 18.00 WIB</span>
+                                <span class="text-muted">Senin – Jum'at, 09.00 – 18.00 WIB</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 </section>
