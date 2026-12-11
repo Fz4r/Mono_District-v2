@@ -2,63 +2,20 @@
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/function.php';
 
-/**
- * Fitur Kategori untuk menampilkan card produk menjadi dinamis
- * Alur:
- *   1. Baca slug kategori dari URL        (index.php?kategori=pria)
- *   2. Ambil produk dari database         (semua produk / per kategori)
- *   3. Siapkan teks untuk tampilan        (judul bagian, pesan kosong)   
- */
+// Ambil produk unggulan menggunakan query
+$sql = "SELECT * 
+        FROM products
+        WHERE is_featured = 1
+        ORDER BY is_featured DESC, created_at DESC";
 
-// 1. Baca slug kategori dari URL
-$slug = '';
+$hasil = $conn->query($sql);
 
-if (isset($_GET['kategori']) && is_string($_GET['kategori'])) {
-    $slug = trim($_GET['kategori']);
-}
-
-$ada_filter = ($slug != '');
-
-// 2. Ambil produk dari databse dengan mengecek apakah filter nya true atau false
-if ($ada_filter) {
-    $sql = "SELECT p.*, c.name AS nama_kategori
-            FROM products p
-            JOIN categories c ON p.category_id = c.id
-            WHERE c.slug = ?
-            ORDER BY p.is_featured DESC, p.created_at DESC";
-
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("s", $slug);
-    $stmt->execute();
-    $hasil = $stmt->get_result();
-} else {
-    $sql = "SELECT * FROM products
-            ORDER BY is_featured DESC, created_at DESC";
-
-    $hasil = $conn->query($sql);
-}
-
-// Pindahkan hasil query ke array biasa supaya mudah dicek dan dipakai ulang
+// Pindahkan hasil query ke array 
 $daftar_produk = [];
 while ($baris = $hasil->fetch_assoc()) {
     $daftar_produk[] = $baris;
 }
 $jumlah_produk = count($daftar_produk);
-
-// 3. Siapkan teks untuk tampilan produk
-$judul_bagian = 'Semua Produk';
-$pesan_kosong = 'Belum ada produk.';
-
-if ($ada_filter) {
-    $pesan_kosong = 'Belum ada produk di kategori ini.';
-
-    if ($jumlah_produk > 0) {
-        // Nama kategori diambil dari baris pertama hasil JOIN
-        $judul_bagian = $daftar_produk[0]['nama_kategori'];
-    } else {
-        $judul_bagian = 'Produk';
-    }
-}
 
 $page_title = 'Beranda';
 include __DIR__ . '/includes/header.php';
@@ -77,7 +34,7 @@ include __DIR__ . '/includes/header.php';
                     Temukan koleksi pakaian monokrom dan esensial harian untuk tampilan bersih setiap saat.
                     <em>Jelajahi koleksi terbaru kami.</em>
                 </p>
-                <a href="#produk" class="btn-hero">Lihat Koleksi</a>
+                <a href="<?= BASE_URL ?>products/allProduct.php" class="btn-hero">Lihat Koleksi</a>
             </div>
 
             <div class="hero-img">
@@ -92,14 +49,13 @@ include __DIR__ . '/includes/header.php';
 <section class="py-5" id="produk">
     <div class="container px-4 px-lg-5 mt-5">
 
-        <h2 class="fw-bolder text-center mb-5"><?= e($judul_bagian) ?></h2>
+        <h2 class="fw-bolder text-center mb-5">Produk Unggulan Kami</h2>
 
         <?php if ($jumlah_produk == 0): ?>
 
             <!-- Tampilan kosong -->
             <div class="text-center py-5">
-                <p class="lead text-muted"><?= e($pesan_kosong) ?></p>
-                <a class="btn btn-dark" href="<?= BASE_URL ?>">Lihat Semua Produk</a>
+                <p class="lead text-muted">Belum ada produk.</p>
             </div>
 
         <?php else: ?>
@@ -107,42 +63,7 @@ include __DIR__ . '/includes/header.php';
             <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
 
                 <?php foreach ($daftar_produk as $produk): ?>
-                    <?php
-                    // Siapkan nilai per kartu di sini, supaya HTML di bawah tetap pendek
-                    $url_gambar = gambar_produk($produk['image']);
-                    $url_detail = BASE_URL . 'product/detail.php?id=' . (int) $produk['id'];
-                    $unggulan   = ($produk['is_featured'] == 1);
-                    $stok_habis = ($produk['stock'] == 0);
-                    ?>
-
-                    <div class="col mb-5">
-                        <div class="card h-100">
-
-                            <?php if ($unggulan): ?>
-                                <!-- Featured badge-->
-                                <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Unggulan</div>
-                            <?php endif; ?>
-
-                            <?php if ($stok_habis): ?>
-                                <!-- Out of stock badge-->
-                                <div class="badge bg-danger text-white position-absolute" style="top: 0.5rem; left: 0.5rem">Stok habis</div>
-                            <?php endif; ?>
-
-                            <!-- Product image-->
-                            <img class="card-img-top" src="<?= e($url_gambar) ?>" alt="<?= e($produk['name']) ?>" />
-
-                            <!-- Product details-->
-                            <div class="card-body p-4">
-                                <div class="text-center">
-                                    <!-- Product name-->
-                                    <h5 class="fw-bolder"><?= e($produk['name']) ?></h5>
-                                    <!-- Product price-->
-                                    <?= rupiah($produk['price']) ?>
-                                </div>
-                            </div>                            
-                        </div>
-                    </div>
-
+                    <?php include __DIR__ . '/includes/kartu_produk.php'; ?>
                 <?php endforeach; ?>
 
             </div>

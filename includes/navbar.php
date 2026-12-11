@@ -7,11 +7,10 @@ $halaman = basename($_SERVER['SCRIPT_NAME']);
 // Variable untuk menu aktif atau belum
 $nav_home = ($_SERVER['SCRIPT_NAME'] == BASE_URL . 'index.php');
 $nav_contact = ($halaman == 'contact.php');
-$nav_shop = ($halaman == 'detail.php');
 $nav_about = ($halaman == 'about.php');
 
 // URL Untuk ke halaman tertuju
-$url_shop = BASE_URL . 'index.php#produk';
+$url_shop = BASE_URL . 'products/allProduct.php';
 $url_contact = BASE_URL . 'contact.php';
 $url_about = BASE_URL . 'about.php';
 
@@ -39,7 +38,7 @@ $daftar_kategori = ambil_kategori($conn);
                     <a class="nav-link <?= $nav_contact ? ' active' : '' ?>" href="<?= $url_contact ?>">Kontak</a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle<?= $nav_shop ? ' active' : '' ?>" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Toko</a>
+                    <a class="nav-link dropdown-toggle active" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Toko</a>
                     <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                         <li>
                             <a class="dropdown-item" href="<?=$url_shop?>">Semua Produk</a>
@@ -51,7 +50,7 @@ $daftar_kategori = ambil_kategori($conn);
                             <?php
 
                             // Contoh hasil: /index.php?kategori=pria#produk
-                            $url_kategori = BASE_URL . 'index.php?kategori=' . urlencode($item_kategori['slug']) . '#produk';
+                            $url_kategori = BASE_URL .'products/' . urlencode($item_kategori['slug']) . '.php';
                             ?>
                             <li>
                                 <a class="dropdown-item" href="<?= e($url_kategori) ?>">

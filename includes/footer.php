@@ -39,7 +39,7 @@
                             </li>
                             <li>
                                 <i class="bi-whatsapp me-2"></i>
-                                <a class="text-white-50 text-decoration-none" href="https://wa.me/<?= WHATSAPP_TOKO ?>?>">Whatsapp</a>
+                                <a class="text-white-50 text-decoration-none" href="https://wa.me/<?= WHATSAPP_TOKO ?>">Whatsapp</a>
                             </li>
                                 <li><i class="bi-instagram me-2"></i>
                                 mono_district_store

@@ -1,7 +1,6 @@
 <?php 
 // FUngsi helper untuk tampilan halaman
 
-
 // Sanitasi untuk output agar aman dari script yang disisipkan
 function e($teks): string
 {
@@ -70,6 +69,41 @@ function ambil_kategori($conn): array
     }
 
     // Mengembalikan value yang sudah masuk di array
+    return $daftar;
+}
+
+/**
+ * Mengambil semua produk milik satu kategori, berdasarkan slug kategori (pria, wanita, ...).
+ * Dipakai halaman products/pria.php, wanita.php, anak.php, aksesoris.php.
+ * Mengembalikan array, tiap isinya satu produk. Kosong kalau belum ada produk.
+ */
+function ambil_produk_kategori($conn, $slug_kategori): array
+{
+    // Mengambil semua produk dari tabel products dan join dengan tabel categories
+    $sql = "SELECT p.*
+            FROM products p
+            JOIN categories c ON p.category_id = c.id
+            WHERE c.slug = ?
+            ORDER BY p.is_featured DESC, p.created_at DESC";
+
+    // Mengirim query sql dengan slug ? yang masih kosong
+    $stmt = $conn->prepare($sql);
+
+    // Mengisi slug kosong dengan teks string dari variabel slug_kategori
+    $stmt->bind_param("s", $slug_kategori);
+
+    // Menjalankan database untuk dieksekusi
+    $stmt->execute();
+
+    // Menyimpan hasil yang dieksekusi oleh database 
+    $hasil = $stmt->get_result();
+
+    // Pindahkan hasil query ke array biasa supaya mudah dicek dan dipakai ulang
+    $daftar = [];
+    while ($baris = $hasil->fetch_assoc()) {
+        $daftar[] = $baris;
+    }
+
     return $daftar;
 }
 
