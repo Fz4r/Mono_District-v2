@@ -12,11 +12,13 @@ $stok_habis = ($produk['stock'] == 0);
 <div class="col mb-5">
     <div class="card h-100">
 
+        <!-- Cek apakah produk yang ditampilkan, $unggulan bernilai true -->
         <?php if ($unggulan): ?>
             <!-- Featured badge-->
             <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Unggulan</div>
         <?php endif; ?>
 
+        <!-- Cek apakah produk yang ditampilkan, stoknya masih ada atau tidak -->        
         <?php if ($stok_habis): ?>
             <!-- Out of stock badge-->
             <div class="badge bg-danger text-white position-absolute" style="top: 0.5rem; left: 0.5rem">Stok habis</div>
