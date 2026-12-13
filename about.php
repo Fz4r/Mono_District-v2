@@ -24,7 +24,7 @@ require_once __DIR__ . '/includes/header.php';
             <div class="col-lg-8">
                 <h2 class="fw-bolder mb-3">Cerita Kami</h2>
                 <p class="lead">
-                Mono District berdiri pada tahun 2026 di Bekasi, dari sebuah ide sederhana milik tim kreatif Kelompok 2: berpakaian rapi dan keren tidak harus rumit. Lemari yang penuh warna sering membuat bingung memilih padu padan. Dari situlah lahir keyakinan bahwa hitam, putih, dan abu-abu sudah cukup untuk tampil percaya diri dalam setiap suasana. Konsep monokrom kami pilih karena sifatnya yang timeless, mudah dipadukan, dan tidak lekang oleh tren.
+                    Mono District berdiri pada tahun 2026 di Bekasi, dari sebuah ide sederhana milik tim kreatif Kelompok 2: berpakaian rapi dan keren tidak harus rumit. Lemari yang penuh warna sering membuat bingung memilih padu padan. Dari situlah lahir keyakinan bahwa hitam, putih, dan abu-abu sudah cukup untuk tampil percaya diri dalam setiap suasana. Konsep monokrom kami pilih karena sifatnya yang timeless, mudah dipadukan, dan tidak lekang oleh tren.
                 </p>
                 <p>
                     Di Mono District, kamu bisa menemukan pakaian untuk seluruh keluarga. Kami menyediakan koleksi pakaian pria dan wanita untuk gaya harian maupun semi-formal, pakaian anak yang nyaman untuk bergerak aktif, serta aksesori seperti topi, tas, dan ikat pinggang yang melengkapi penampilan. Semua hadir dalam palet warna yang konsisten, sehingga setiap item bisa kamu mix and match dengan mudah.
