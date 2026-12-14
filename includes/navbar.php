@@ -1,20 +1,10 @@
 <?php 
 require_once __DIR__ . '/function.php';
 
-// Variable kosong untuk mengecek menu
-$halaman = basename($_SERVER['SCRIPT_NAME']);
-
-// Variable untuk menu aktif atau belum
-$nav_home = ($_SERVER['SCRIPT_NAME'] == BASE_URL . 'index.php');
-$nav_contact = ($halaman == 'contact.php');
-$nav_about = ($halaman == 'about.php');
-
 // URL Untuk ke halaman tertuju
 $url_shop = BASE_URL . 'products/allProduct.php';
 $url_contact = BASE_URL . 'contact.php';
 $url_about = BASE_URL . 'about.php';
-
-
 
 // Database untuk daftar kategori di tabel categories
 $daftar_kategori = ambil_kategori($conn);
@@ -29,13 +19,13 @@ $daftar_kategori = ambil_kategori($conn);
 
             <!-- Menu NAV -->
                 <li class="nav-item">
-                    <a class="nav-link <?= $nav_home ? ' active' : '' ?>" aria-current="page" href="<?= BASE_URL ?>">Beranda</a>
+                    <a class="nav-link active" aria-current="page" href="<?= BASE_URL ?>">Beranda</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= $nav_about ? ' active' : '' ?>" aria-current="page" href="<?= $url_about ?>">Tentang Kami</a>
+                    <a class="nav-link active" aria-current="page" href="<?= $url_about ?>">Tentang Kami</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= $nav_contact ? ' active' : '' ?>" href="<?= $url_contact ?>">Kontak</a>
+                    <a class="nav-link active" href="<?= $url_contact ?>">Kontak</a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle active" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Toko</a>
